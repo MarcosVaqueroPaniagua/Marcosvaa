@@ -1,0 +1,1239 @@
+
+/* CONFIGURACION GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #090c12;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* CABECERA */
+
+.cabecera {
+    width: 100%;
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #0a1936;
+    border-bottom: 1px solid #252b35;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #ff8c32;
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    color: #929eaf;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.activo {
+    color: #ff8c32;
+}
+
+.estado-web {
+    color: #2e3033;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.punto {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background-color: #ff8c32;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 10px #ff8c32;
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: calc(100vh - 135px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 80px 12%;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 75% 50%,
+        rgba(30, 82, 125, 0.25),
+        transparent 45%),
+        radial-gradient(ellipse at 20% 80%,
+        rgba(255, 115, 35, 0.12),
+        transparent 45%),
+        linear-gradient(110deg, #090c12, #111923 70%, #090c12);
+
+    
+}
+
+/* LUCES DECORATIVAS */
+
+.fondo-luz {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: 10%;
+    top: 15%;
+    border: 1px solid rgba(255, 140, 50, 0.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 80px rgba(255, 140, 50, 0.08),
+        inset 0 0 80px rgba(35, 139, 206, 0.08);
+    animation: flotar 7s ease-in-out infinite;
+}
+
+.fondo-luz::before {
+    content: "";
+    position: absolute;
+    inset: 45px;
+    border: 1px solid rgba(35, 139, 206, 0.2);
+    border-radius: 50%;
+}
+
+.fondo-luz::after {
+    content: "";
+    position: absolute;
+    inset: 100px;
+    border: 1px solid rgba(255, 140, 50, 0.18);
+    border-radius: 50%;
+}
+
+/* CONTENIDO */
+
+.contenido-portada {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    animation: aparecer 1.2s ease forwards;
+}
+
+.subtitulo {
+    color: #ff8c32;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.contenido-portada h1 {
+    font-size: clamp(65px, 10vw, 115px);
+    font-weight: 900;
+    letter-spacing: -5px;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(255, 140, 50, 0.15);
+}
+
+.contenido-portada h1 span {
+    color: #ff8c32;
+}
+
+.separador {
+    width: 90px;
+    height: 4px;
+    background-color: #ff8c32;
+    margin: 30px 0;
+    box-shadow: 0 0 15px #ff8c32;
+}
+
+.contenido-portada h2 {
+    font-size: 27px;
+    line-height: 1.4;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.descripcion {
+    color: #a4afbf;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 35px;
+}
+
+/* BOTON */
+
+.boton-principal {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    padding: 18px 25px;
+    background-color: #ff8c32;
+    color: #090c12;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.boton-principal:hover {
+    background-color: white;
+    box-shadow: 0 0 30px rgba(255, 140, 50, 0.35);
+    transform: translateY(-4px);
+}
+
+.flecha {
+    font-size: 20px;
+}
+
+/* INDICADOR */
+
+.indicador-inferior {
+    position: absolute;
+    bottom: 35px;
+    left: 12%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #758194;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.indicador-inferior div {
+    width: 45px;
+    height: 2px;
+    background-color: #ff8c32;
+}
+
+/* DECORACION */
+
+.decoracion {
+    position: absolute;
+    right: -30px;
+    bottom: 50px;
+    color: rgba(255, 255, 255, 0.025);
+    font-size: 100px;
+    font-weight: 900;
+    transform: rotate(-90deg);
+    letter-spacing: 10px;
+    pointer-events: none;
+}
+
+/* FOOTER */
+
+footer {
+    min-height: 50px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0a1936;
+    border-top: 1px solid #252b35;
+}
+
+footer p {
+    color: #697587;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* ============================= */
+/* CATÁLOGO DE PROYECTOS */
+/* ============================= */
+
+.catalogo {
+    min-height: 85vh;
+    padding: 100px 10%;
+    background-color: #010918;
+}
+
+.catalogo-intro {
+    margin-bottom: 65px;
+}
+
+.catalogo-intro .etiqueta {
+    color: #ff7518;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.catalogo-intro h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    margin: 15px 0;
+    letter-spacing: 3px;
+}
+
+.catalogo-intro h1 span {
+    color: #ff7518;
+}
+
+.catalogo-intro > p:last-child {
+    color: #999;
+    font-size: 16px;
+}
+
+.rejilla-proyectos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 420px));
+    gap: 30px;
+}
+
+.tarjeta-proyecto {
+    display: block;
+    text-decoration: none;
+    color: white;
+    background: #101317;
+    border: 1px solid #292e34;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.tarjeta-proyecto:hover {
+    transform: translateY(-8px);
+    border-color: #ff7518;
+    box-shadow: 0 15px 40px #ff751822;
+}
+
+.imagen-proyecto {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at center, #284b70 0%, transparent 55%),
+        linear-gradient(135deg, #171d25, #080a0d);
+}
+
+.imagen-proyecto::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, #ff751822, transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+}
+
+.tarjeta-proyecto:hover .imagen-proyecto::before {
+    transform: translateX(100%);
+}
+
+.numero-proyecto {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+.texto-imagen {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    transform: skew(-5deg);
+}
+
+.texto-imagen span {
+    font-size: 15px;
+    letter-spacing: 7px;
+    color: #ff9a45;
+}
+
+.texto-imagen strong {
+    font-size: clamp(30px, 4vw, 45px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 25px #ff751855;
+}
+
+.info-proyecto {
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.tipo-proyecto {
+    color: #ff7518;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.info-proyecto h2 {
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.info-proyecto p:last-child {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.flecha-proyecto {
+    font-size: 28px;
+    color: #ff7518;
+    transition: transform 0.3s;
+}
+
+.tarjeta-proyecto:hover .flecha-proyecto {
+    transform: translate(5px, -5px);
+}
+
+/* MOVILES */
+
+@media (max-width: 700px) {
+
+    .cabecera {
+        height: auto;
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .estado-web {
+        display: none;
+    }
+
+    .portada {
+        min-height: calc(100vh - 130px);
+        padding: 70px 7%;
+    }
+
+    .contenido-portada h1 {
+        letter-spacing: -3px;
+    }
+
+    .contenido-portada h2 {
+        font-size: 20px;
+    }
+
+    .fondo-luz {
+        width: 300px;
+        height: 300px;
+        right: -100px;
+        top: 20%;
+    }
+
+    .decoracion {
+        display: none;
+    }
+
+    .indicador-inferior {
+        left: 7%;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .cabecera {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.logo {
+    font-size: 20px;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+}
+
+@media (max-width: 600px) {
+
+    .catalogo {
+        padding: 75px 6%;
+    }
+
+    .rejilla-proyectos {
+        grid-template-columns: 1fr;
+    }
+
+    .imagen-proyecto {
+        height: 200px;
+    }
+}
+
+/* ============================= */
+/* FICHA DRAGON BALL CARD BATTLES */
+/* ============================= */
+
+.ficha-juego {
+    background: #090c12;
+}
+
+/* PORTADA DEL JUEGO */
+
+.hero-juego {
+    min-height: 570px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 90px 12%;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 75% 45%, rgba(35, 115, 190, 0.3), transparent 45%),
+        radial-gradient(ellipse at 85% 85%, rgba(255, 115, 35, 0.16), transparent 40%),
+        linear-gradient(110deg, #090c12, #151e2a 65%, #090c12);
+    border-bottom: 1px solid #252b35;
+}
+
+.juego-fondo-luz {
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    right: 12%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 140, 50, 0.18);
+    border-radius: 50%;
+    box-shadow:
+        0 0 80px rgba(255, 140, 50, 0.12),
+        inset 0 0 80px rgba(35, 139, 206, 0.12);
+}
+
+.juego-fondo-luz::before,
+.juego-fondo-luz::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(35, 139, 206, 0.2);
+}
+
+.juego-fondo-luz::before {
+    inset: 45px;
+}
+
+.juego-fondo-luz::after {
+    inset: 100px;
+    border-color: rgba(255, 140, 50, 0.2);
+}
+
+.juego-contenido {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    animation: aparecer 1s ease forwards;
+}
+
+.juego-etiqueta {
+    color: #ff8c32;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.juego-contenido h1 {
+    font-size: clamp(42px, 7vw, 82px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    text-shadow: 0 0 35px rgba(255, 140, 50, 0.15);
+}
+
+.juego-contenido h1 span {
+    display: block;
+    color: #ff8c32;
+}
+
+.juego-separador {
+    width: 85px;
+    height: 4px;
+    margin: 28px 0;
+    background: #ff8c32;
+    box-shadow: 0 0 15px #ff8c32;
+}
+
+.juego-frase {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.juego-descripcion {
+    max-width: 550px;
+    color: #a4afbf;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.juego-acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.juego-boton-proximamente {
+    display: inline-block;
+    padding: 17px 23px;
+    background: #ff8c32;
+    color: #090c12;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.juego-volver {
+    color: #a4afbf;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.juego-volver:hover {
+    color: #ff8c32;
+}
+
+.juego-decoracion {
+    position: absolute;
+    right: 15%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-12deg);
+    font-size: clamp(150px, 25vw, 300px);
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.035);
+    pointer-events: none;
+}
+
+/* INFORMACIÓN DEL JUEGO */
+
+.juego-detalles {
+    padding: 100px 10%;
+}
+
+.detalle-intro {
+    max-width: 650px;
+    margin-bottom: 55px;
+}
+
+.detalle-intro h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+}
+
+.detalle-intro > p:last-child {
+    color: #929eaf;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.juego-caracteristicas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: #292e34;
+    border: 1px solid #292e34;
+}
+
+.caracteristica {
+    min-height: 190px;
+    padding: 35px;
+    background: #10151d;
+    transition: background 0.3s;
+}
+
+.caracteristica:hover {
+    background: #171f2a;
+}
+
+.caracteristica-numero {
+    display: block;
+    color: #ff8c32;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.caracteristica h3 {
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+}
+
+.caracteristica p {
+    color: #929eaf;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CIERRE */
+
+.juego-final {
+    padding: 85px 20px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, rgba(255, 115, 35, 0.1), transparent 65%),
+        #0d1118;
+    border-top: 1px solid #252b35;
+}
+
+.juego-final p {
+    color: #ff8c32;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.juego-final h2 {
+    font-size: clamp(23px, 4vw, 38px);
+    margin-bottom: 22px;
+}
+
+.juego-final span {
+    color: #929eaf;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* MÓVILES */
+
+@media (max-width: 700px) {
+
+    .hero-juego {
+        min-height: 600px;
+        padding: 75px 7%;
+    }
+
+    .juego-fondo-luz {
+        width: 280px;
+        height: 280px;
+        right: -120px;
+    }
+
+    .juego-decoracion {
+        right: 0;
+        font-size: 150px;
+    }
+
+    .juego-acciones {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .juego-detalles {
+        padding: 75px 6%;
+    }
+
+    .juego-caracteristicas {
+        grid-template-columns: 1fr;
+    }
+
+    .caracteristica {
+        min-height: auto;
+    }
+}
+
+/* ================================= */
+/* PORTADA DRAGON BALL CARD BATTLES */
+/* ================================= */
+
+.hero-dragon {
+    min-height: 620px;
+    position: relative;
+    padding: 90px 7%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(4, 8, 18, 0.97) 0%,
+            rgba(4, 8, 18, 0.90) 32%,
+            rgba(4, 8, 18, 0.45) 55%,
+            rgba(4, 8, 18, 0.05) 100%
+        ),
+        url("dragon-ball-banner.webp");
+
+    background-size: cover;
+    background-position: center;
+    border-bottom: 3px solid #ff8c32;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.dragon-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            0deg,
+            rgba(5, 9, 17, 0.55),
+            transparent 35%
+        );
+    pointer-events: none;
+}
+
+.dragon-contenido {
+    position: relative;
+    z-index: 2;
+    max-width: 610px;
+    animation: aparecer 1s ease forwards;
+}
+
+.dragon-etiqueta {
+    color: #ff9a24;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.dragon-contenido h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    font-style: italic;
+    color: white;
+    text-shadow: 0 4px 15px #000;
+}
+
+.dragon-contenido h1 span {
+    display: block;
+    color: #ff941e;
+    margin-top: 8px;
+    text-shadow:
+        0 0 15px #ff8c32aa,
+        0 4px 15px #000;
+}
+
+.dragon-separador {
+    width: 100%;
+    max-width: 400px;
+    height: 4px;
+    margin: 28px 0;
+    background: linear-gradient(90deg, #ff8c32, #ffcf52, transparent);
+    box-shadow: 0 0 15px #ff8c32;
+}
+
+.dragon-contenido h2 {
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.dragon-descripcion {
+    color: #e0e5ed;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 500px;
+    text-shadow: 0 2px 8px #000;
+}
+
+.dragon-acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+
+
+
+
+.dragon-volver {
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.dragon-volver:hover {
+    color: #ff9a24;
+}
+
+.dragon-indicador {
+    position: absolute;
+    z-index: 2;
+    right: 35px;
+    bottom: 25px;
+    color: rgba(255,255,255,0.65);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* AJUSTES PARA MÓVILES */
+
+@media (max-width: 700px) {
+
+    .hero-dragon {
+        min-height: 650px;
+        padding: 75px 7%;
+        background-position: 58% center;
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(4, 8, 18, 0.92),
+                rgba(4, 8, 18, 0.65)
+            ),
+            url("dragon-ball-banner.webp");
+    }
+
+    .dragon-contenido h1 {
+        font-size: clamp(38px, 10vw, 58px);
+    }
+
+    .dragon-contenido h2 {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .dragon-acciones {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .dragon-indicador {
+        right: 15px;
+        bottom: 15px;
+        font-size: 8px;
+    }
+}
+/* IMAGEN DRAGON BALL EN LA TARJETA */
+
+.imagen-dragon {
+    background-image:
+        linear-gradient(
+            0deg,
+            rgba(5, 8, 15, 0.65),
+            rgba(5, 8, 15, 0.05)
+        ),
+        url("dragon-ball-banner.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* =================================
+   FASE 5 - ANIMACIONES Y EFECTOS
+================================= */
+
+/* Aparición de las tarjetas */
+.tarjeta-proyecto {
+    animation: aparecerTarjeta 0.8s ease both;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+/* Efecto al pasar el ratón */
+.tarjeta-proyecto:hover {
+    transform: translateY(-12px) scale(1.025);
+    box-shadow:
+        0 15px 35px rgba(255, 115, 0, 0.2),
+        0 0 20px rgba(255, 115, 0, 0.12);
+}
+
+/* Imagen de la tarjeta */
+.imagen-proyecto {
+    transition: transform 0.6s ease;
+}
+
+.tarjeta-proyecto:hover .imagen-proyecto {
+    transform: scale(1.08);
+}
+
+/* Brillo naranja al pasar el ratón */
+.tarjeta-proyecto {
+    position: relative;
+    overflow: hidden;
+}
+
+.tarjeta-proyecto::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.12),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.tarjeta-proyecto:hover::after {
+    left: 150%;
+}
+
+/* Animación de entrada */
+@keyframes aparecerTarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efecto de los botones */
+.boton-principal {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+}
+
+.boton-principal:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+    box-shadow: 0 0 25px rgba(255, 115, 0, 0.4);
+}
+
+/* Respeto a usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta-proyecto,
+    .imagen-proyecto,
+    .boton-principal {
+        animation: none;
+        transition: none;
+    }
+
+    .tarjeta-proyecto:hover,
+    .tarjeta-proyecto:hover .imagen-proyecto,
+    .boton-principal:hover {
+        transform: none;
+    }
+}
+
+/* =================================
+   FASE 5 - EFECTOS DRAGON BALL
+================================= */
+
+/* Entrada cinematográfica */
+.hero-dragon {
+    animation: entradaDragon 1.2s ease both;
+}
+
+.dragon-contenido {
+    animation: contenidoDragon 1s ease both;
+}
+
+/* Aparición del contenido */
+@keyframes entradaDragon {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes contenidoDragon {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Movimiento sutil del fondo */
+.hero-dragon {
+    background-size: 110% auto;
+    animation: fondoDragon 18s ease-in-out infinite alternate;
+}
+
+@keyframes fondoDragon {
+    from {
+        background-position: center center;
+    }
+    to {
+        background-position: 55% 45%;
+    }
+}
+
+/* Brillo del título */
+.dragon-contenido h1 {
+    text-shadow:
+        0 0 10px rgba(255, 130, 0, 0.35),
+        0 0 30px rgba(255, 90, 0, 0.2);
+}
+
+/* Energía del botón */
+.dragon-contenido .boton-principal {
+    animation: energiaDragon 2.5s ease-in-out infinite;
+}
+
+@keyframes energiaDragon {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(255, 120, 0, 0.2);
+    }
+    50% {
+        box-shadow:
+            0 0 18px rgba(255, 120, 0, 0.55),
+            0 0 35px rgba(255, 80, 0, 0.2);
+    }
+}
+
+/* Movimiento de las características */
+.caracteristica {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.caracteristica:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(255, 115, 0, 0.15);
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    .hero-dragon,
+    .dragon-contenido,
+    .dragon-contenido .boton-principal {
+        animation: none;
+    }
+
+    .caracteristica {
+        transition: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .portada h1 {
+        font-size: clamp(54px, 10vw, 80px);
+        letter-spacing: 1px;
+        white-space: nowrap;
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+@media (max-width: 700px) {
+    .hero-dragon {
+        background-image:
+        linear-gradient(
+        rgba(0, 0, 0, 0.30),
+        rgba(0, 0, 0, 0.45)
+    ),
+    url("dragon-ball-banner-mobile.webp");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
+/* PORTADA INICIO - ORDENADOR */
+.portada {
+    background-image:
+        linear-gradient(
+            rgba(5, 8, 15, 0.55),
+            rgba(5, 8, 15, 0.75)
+        ),
+        url("bannerInicio.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* PORTADA INICIO - MÓVIL */
+@media (max-width: 700px) {
+    .portada {
+        background-image:
+            linear-gradient(
+                rgba(5, 8, 15, 0.55),
+                rgba(5, 8, 15, 0.75)
+            ),
+            url("bannerInicioMobile.webp");
+        
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
+
+
